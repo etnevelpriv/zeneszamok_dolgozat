@@ -4,8 +4,7 @@ import { ZeneszamokController } from './zeneszamok.controller.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 @Module({
-  imports: [PrismaService],
   controllers: [ZeneszamokController],
-  providers: [ZeneszamokService],
+  providers: [ZeneszamokService, PrismaService],
 })
 export class ZeneszamokModule {}
