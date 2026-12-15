@@ -6,11 +6,15 @@ export const App = function () {
   const [zeneszamok, setZeneszamok] = useState<Zeneszam[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [errMess, setErrMess] = useState<string | null>(null);
+  const [succMess, setSuccMess] = useState<string | null>(null);
 
   useEffect(() => {
     const innerFunc = async function () {
       try {
         const rawResp = await fetch("http://localhost:3000/zeneszamok");
+        if (!rawResp.ok) {
+          throw new Error("Hiba történt a fetch során.")
+        }
         const data = await rawResp.json();
         console.log(data)
         setZeneszamok(data);
@@ -23,12 +27,17 @@ export const App = function () {
     innerFunc()
   }, [loading]);
 
-  const setLoadingFunc = function (boolValue:boolean) {
+  const setLoadingFunc = function (boolValue: boolean) {
     setLoading(boolValue);
   }
-  const setErrMessFunc = function (stringValue:string) {
+  const setErrMessFunc = function (stringValue: string) {
     setErrMess(stringValue);
   }
+
+  const setSuccMessFunc = function (stringValue: string) {
+    setSuccMess(stringValue);
+  }
+
 
   return (
     <div className="container">
@@ -40,13 +49,25 @@ export const App = function () {
               Hiba történt!
               <button onClick={() => {
                 setErrMess(null)
-              }}></button>
+              }}>X</button>
             </div>
             <div className="err-body">
               <p>{errMess}</p>
             </div>
           </div>)}
-          <List zeneszamok={zeneszamok} setErrMessFunc={setErrMessFunc} setLoadingFunc={setLoadingFunc}></List>
+          {succMess && (<div className="succ-modal">
+            <div className="succ-header">
+              Sikeres művelet!
+              <button onClick={() => {
+                setSuccMess(null)
+              }}>X</button>
+            </div>
+            <div className="err-body">
+              <p>{succMess}</p>
+            </div>
+          </div>)}
+
+          <List zeneszamok={zeneszamok} setErrMessFunc={setErrMessFunc} setLoadingFunc={setLoadingFunc} setSuccMessFunc={setSuccMessFunc}></List>
         </div>
       ) : (<h3>Betoltes...</h3>)}
     </div>

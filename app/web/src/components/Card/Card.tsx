@@ -13,13 +13,17 @@ export const Card = function (props: Card_prop) {
                     try {
                         props.setLoadingFunc(true)
                         const magyarsag = !props.zeneszam.isHungarian
-                        await fetch(`http://localhost:3000/zeneszamok/${props.zeneszam.id}`, {
+                        const rawResp = await fetch(`http://localhost:3000/zeneszamok/${props.zeneszam.id}`, {
                             method: "PATCH",
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify({
                                 isHungarian: magyarsag
                             })
                         })
+                        if (!rawResp.ok) {
+                            throw new Error("Hiba történt a magyarsag beallitasa soran.")
+                        }
+                        props.setSuccMessFunc("Sikeres magyarsag modositas")
                     } catch (err: Error | any) {
                         err.message ? props.setErrMessFunc(err.message) : props.setErrMessFunc("Ismeretlen hiba történt")
                     } finally {
@@ -28,16 +32,23 @@ export const Card = function (props: Card_prop) {
                 }} className="btn btn-primary">Magyarság allitasa</button>
                 <button onClick={async () => {
                     try {
+                        console.log("elkezdodott")
                         props.setLoadingFunc(true)
                         const lejatszasokSzama = props.zeneszam.plays + 1
-                        await fetch(`http://localhost:3000/zeneszamok/${props.zeneszam.id}`, {
+                        const rawResp = await fetch(`http://localhost:3000/zeneszamok/${props.zeneszam.id}`, {
                             method: "PATCH",
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify({
                                 plays: lejatszasokSzama
                             })
                         })
+                        if (!rawResp.ok) {
+                            throw new Error("Hiba történt a lejatszasok szamanak novelese soran.")
+                        }
+                        props.setSuccMessFunc("Sikeres lejatszas noveles")
+
                     } catch (err: Error | any) {
+                        console.log("hiba")
                         err.message ? props.setErrMessFunc(err.message) : props.setErrMessFunc("Ismeretlen hiba történt")
                     } finally {
                         props.setLoadingFunc(false)
@@ -47,13 +58,17 @@ export const Card = function (props: Card_prop) {
                     try {
                         props.setLoadingFunc(true)
                         const lejatszasokSzama = props.zeneszam.plays - 1
-                        await fetch(`http://localhost:3000/zeneszamok/${props.zeneszam.id}`, {
+                        const rawResp = await fetch(`http://localhost:3000/zeneszamok/${props.zeneszam.id}`, {
                             method: "PATCH",
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify({
                                 plays: lejatszasokSzama
                             })
                         })
+                        if (!rawResp.ok) {
+                            throw new Error("Hiba történt a lejatszasok szamanak csokkentese soran.")
+                        }
+                        props.setSuccMessFunc("Sikeres lejatszas csokkentes")
                     } catch (err: Error | any) {
                         err.message ? props.setErrMessFunc(err.message) : props.setErrMessFunc("Ismeretlen hiba történt")
                     } finally {
