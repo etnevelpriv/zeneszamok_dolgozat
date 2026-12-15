@@ -1,7 +1,26 @@
 import "bootstrap/dist/css/bootstrap.min.css";
-import { useState } from "react";
+import type { Zeneszam } from "./models/interfaces/Zeneszam.interface";
+import { useEffect, useState } from "react";
 export const App = function() {
-  const [zeneszamok, setZeneszamok] = useState()
+  const [zeneszamok, setZeneszamok] = useState<Zeneszam[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [errMess, setErrMess] = useState<string | null>(null);
+
+  useEffect(()=>{
+    const innerFunc = async function() {
+      try {
+        const rawResp = await fetch("http://localhost:3000/zeneszamok");
+        const data = await rawResp.json();
+        console.log(data)
+        setZeneszamok(data);
+      } catch(err:Error | any) {
+          err.message ? setErrMess(err.message) : setErrMess("Ismeretlen hiba történt");
+      } finally {
+        setLoading(false);
+      }
+    }
+    innerFunc()
+  }, []);
   return(
     <div className="div">
       valami
