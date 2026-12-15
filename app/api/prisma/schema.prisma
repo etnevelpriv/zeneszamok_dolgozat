@@ -11,3 +11,12 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+model Zeneszam {
+  id Int @id @default(autoincrement())
+  name String
+  plays Int
+  artist String
+  isHungarian Boolean
+  releaseYear Int
+}
