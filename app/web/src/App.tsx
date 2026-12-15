@@ -21,7 +21,7 @@ export const App = function () {
       }
     }
     innerFunc()
-  }, []);
+  }, [loading]);
 
   const setLoadingFunc = function (boolValue:boolean) {
     setLoading(boolValue);
@@ -46,7 +46,7 @@ export const App = function () {
               <p>{errMess}</p>
             </div>
           </div>)}
-          <List zeneszamok={zeneszamok}></List>
+          <List zeneszamok={zeneszamok} setErrMessFunc={setErrMessFunc} setLoadingFunc={setLoadingFunc}></List>
         </div>
       ) : (<h3>Betoltes...</h3>)}
     </div>
