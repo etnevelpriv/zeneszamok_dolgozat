@@ -1,5 +1,6 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import type { Zeneszam } from "./models/interfaces/Zeneszam.interface";
+import { List } from "./components/List/List";
 import { useEffect, useState } from "react";
 export const App = function () {
   const [zeneszamok, setZeneszamok] = useState<Zeneszam[]>([]);
@@ -21,6 +22,14 @@ export const App = function () {
     }
     innerFunc()
   }, []);
+
+  const setLoadingFunc = function (boolValue:boolean) {
+    setLoading(boolValue);
+  }
+  const setErrMessFunc = function (stringValue:string) {
+    setErrMess(stringValue);
+  }
+
   return (
     <div className="container">
       <h2>Zeneszamok</h2>
@@ -29,11 +38,15 @@ export const App = function () {
           {errMess && (<div className="err-modal">
             <div className="err-header">
               Hiba történt!
+              <button onClick={() => {
+                setErrMess(null)
+              }}></button>
             </div>
             <div className="err-body">
               <p>{errMess}</p>
             </div>
           </div>)}
+          <List zeneszamok={zeneszamok}></List>
         </div>
       ) : (<h3>Betoltes...</h3>)}
     </div>
