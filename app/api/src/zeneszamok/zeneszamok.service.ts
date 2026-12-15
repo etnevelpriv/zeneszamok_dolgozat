@@ -14,15 +14,18 @@ export class ZeneszamokService {
   }
 
   findAll() {
-    return `This action returns all zeneszamok`;
+    return this.db.zeneszam.findMany()
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} zeneszamok`;
+    return this.db.zeneszam.findUniqueOrThrow({where:{id}});
   }
 
   update(id: number, updateZeneszamokDto: UpdateZeneszamokDto) {
-    return `This action updates a #${id} zeneszamok`;
+    return this.db.zeneszam.update({
+      where:{id},
+      data:updateZeneszamokDto
+    })
   }
 
   remove(id: number) {
